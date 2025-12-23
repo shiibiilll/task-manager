@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Modal } from "./modal";
 import { Header } from "./components/Header";
+import { NotStarted } from "./pages/notStarted";
+import { Progress } from "./pages/Progress";
+import { Completed } from "./pages/Completed";
 
 export function MainComponent({addTask}) {
   const [showModal, setShowModal] = useState(false);
@@ -23,18 +26,10 @@ export function MainComponent({addTask}) {
 
         {showModal && <Modal closeModal={closeModal} addTask={addTask} />}
 
-        <div className="content">
-          <div className="not-started">
-            <p className="title">Not Started</p>
-          </div>
-
-          <div className="progress">
-            <p className="title">In Progress</p>
-          </div>
-
-          <div className="completed">
-            <p className="title">Completed</p>
-          </div>
+        <div className="content"> 
+          <NotStarted/>
+          <Progress/>
+          <Completed/>
         </div>
       </div>
     </>
