@@ -3,27 +3,18 @@ body {
   font-family: sans-serif;
 }
 
-
+button {
+  cursor: pointer;
+}
 
 .content {
   display: flex;
-  
   height: 100vh;
 }
 
-.not-started, 
 .progress, 
 .completed {
   border-right: solid 4px rgb(0, 150, 200);
   height: 100%;
-  padding-right: 100px;
-  flex: 1;
-  display: flex;
-  justify-content: space-around;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: bold;
-  color: rgb(81, 81, 81);
+  width: 70vh;
 }

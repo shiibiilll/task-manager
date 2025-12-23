@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Modal } from "./modal";
+import { Modal } from "./modal/Modal";
 import { Header } from "./components/Header";
-import { NotStarted } from "./pages/notStarted";
+import { NotStarted } from "./not started/NotStarted";
 import { Progress } from "./pages/Progress";
 import { Completed } from "./pages/Completed";
 
-export function MainComponent({addTask}) {
+export function MainComponent({addTask, tasks, updateTask, deleteTask}) {
   const [showModal, setShowModal] = useState(false);
 
   function toggleModal() {
@@ -21,13 +21,16 @@ export function MainComponent({addTask}) {
   return(
     <>
       <div>
-        
         <Header toggleModal={toggleModal}/>
 
         {showModal && <Modal closeModal={closeModal} addTask={addTask} />}
 
         <div className="content"> 
-          <NotStarted/>
+          <NotStarted 
+            tasks={tasks} 
+            updateTask={updateTask} 
+            deleteTask={deleteTask}
+          />
           <Progress/>
           <Completed/>
         </div>

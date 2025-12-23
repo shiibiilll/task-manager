@@ -10,15 +10,15 @@ function App() {
   })
 
   const addTask = (task) => {
-    setTasks([...tasks, task])
+    setTasks([...tasks, task]);
   }
 
   const updateTask = () => {
 
   }
 
-  const deleteTask = () => {
-    
+  const deleteTask = (index) => {
+    setTasks(tasks.filter((task, i) => i !== index));
   }
 
   return (
