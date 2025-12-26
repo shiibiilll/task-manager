@@ -1,7 +1,7 @@
-import { Card } from "./Card";
+import { Card } from "../components/card/Card";
 import "./NotStarted.css";
 
-export function NotStarted({tasks, deleteTask, updateTask}) {
+export function NotStarted({tasks, deleteTask, updateTaskStatus}) {
   return (
     <div className="column">
       <div className="not-started">
@@ -9,10 +9,10 @@ export function NotStarted({tasks, deleteTask, updateTask}) {
 
           <Card 
             tasks={tasks} 
-            updateTask={updateTask} 
+            updateTaskStatus={updateTaskStatus} 
             deleteTask={deleteTask}
           />
       </div>
     </div>
   );
-}
+};

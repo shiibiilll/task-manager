@@ -1,0 +1,10 @@
+.card {
+  background-color: rgb(194, 194, 194);
+  padding-left: 10px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  width: 50vh;
+  margin-left: 8px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+}

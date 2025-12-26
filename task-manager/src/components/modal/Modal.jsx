@@ -7,20 +7,24 @@ export function Modal({closeModal, addTask}) {
 
   function saveInputText(event) {
     setTask(event.target.value)
-  }
+  };
 
   function saveDescriptionText(event) {
     setDescription(event.target.value);
-  }
+  };
 
   function handleSubmit(event) {
     event.preventDefault();
+
     addTask({
+      id: crypto.randomUUID(),
       task: task,
-      description: description
-    })
+      description: description,
+      status: 'not-started'
+    });
+
     closeModal();
-  }
+  };
 
   return(
     <>
@@ -43,5 +47,5 @@ export function Modal({closeModal, addTask}) {
         </div>
       </form>
     </>
-  )
-}
+  );
+};

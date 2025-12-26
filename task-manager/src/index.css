@@ -1,6 +1,7 @@
 body { 
   margin: 0;
   font-family: sans-serif;
+  height: 100vh;
 }
 
 button {
@@ -10,11 +11,4 @@ button {
 .content {
   display: flex;
   height: 100vh;
-}
-
-.progress, 
-.completed {
-  border-right: solid 4px rgb(0, 150, 200);
-  height: 100%;
-  width: 70vh;
 }
