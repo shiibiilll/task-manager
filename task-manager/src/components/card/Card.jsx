@@ -35,7 +35,7 @@ export function Card({ tasks, deleteTask, updateTaskStatus }) {
               if (nextStatus) {
                 return (
                   <button onClick={() => updateTaskStatus(task.id, nextStatus)}>
-                    {nextStatus === "in-progress" ? "Start" : "Complete"}
+                    {nextStatus === "in-progress" ? "Start" : "Completed"}
                   </button>
                 );
               }
