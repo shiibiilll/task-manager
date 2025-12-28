@@ -1,9 +1,32 @@
-import './card.css';
+import "./card.css";
 
 export function Card({ tasks, deleteTask, updateTaskStatus }) {
-  function handleDelete(id) {
-    deleteTask(id);
+  function handleDelete(taskId) {
+    deleteTask(taskId);
   }
+
+  function renderStatusButton(task) {
+    let nextStatus = null;
+
+    if (task.status === 'not-started') {
+      nextStatus = 'in-progress'
+    } else if (task.status === 'in-progress') {
+      nextStatus = 'completed'
+    } else {
+      nextStatus = null;
+    };
+
+    if (!nextStatus) {
+      return null;
+    };
+
+    return (
+      <button onClick={() => updateTaskStatus(task.id, nextStatus)}>
+        {nextStatus === "in-progress" ? "Start" : "Completed"}
+      </button>
+    );
+  };
+
   return (
     <>
       {tasks.map((task, index) => (
@@ -19,34 +42,15 @@ export function Card({ tasks, deleteTask, updateTaskStatus }) {
           <div className="description">
             <p>Task Details: {task.description}</p>
           </div>
-
+          
           <div className="card-buttons">
-            {(() => {
-              let nextStatus = null;
-                if (task.status === "not-started") {
-                  nextStatus = 'in-progress';
-                } else if (task.status === 'in-progress') {
-                  nextStatus = 'completed';
-                }
-                   else {
-                  nextStatus = null;
-                }
-                  
-              if (nextStatus) {
-                return (
-                  <button onClick={() => updateTaskStatus(task.id, nextStatus)}>
-                    {nextStatus === "in-progress" ? "Start" : "Completed"}
-                  </button>
-                );
-              }
-
-              return null;
-            })()}
-
-            <button onClick={() => handleDelete(task.id)}>Delete</button>
+            {renderStatusButton(task)}
+              <button onClick={() => handleDelete(task.id)}>
+                {task.status === "completed" ? "Remove" : "Delete"}
+              </button>
           </div>
         </div>
       ))}
     </>
   );
-};
+}

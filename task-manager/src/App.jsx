@@ -13,14 +13,14 @@ function App() {
     setTasks([...tasks, task]);
   };
   
-  const updateTaskStatus = (id, newStatus) => {
+  const updateTaskStatus = (taskId, nextStatus) => {
     setTasks(
-      tasks.map((task) => (task.id === id ? { ...task, status: newStatus } : task))
+      tasks.map((task) => (task.id === taskId ? { ...task, status: nextStatus } : task))
     );
   };
 
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+  const deleteTask = (taskId) => {
+    setTasks(tasks.filter((task) => task.id !== taskId));
   };
 
   return (
