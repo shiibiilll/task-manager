@@ -1,0 +1,7 @@
+.completed {
+  flex: 1;
+}
+
+.column:last-child {
+  border-right: none;
+}

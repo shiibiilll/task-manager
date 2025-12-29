@@ -45,9 +45,10 @@ export function Card({ tasks, deleteTask, updateTaskStatus }) {
           
           <div className="card-buttons">
             {renderStatusButton(task)}
-              <button onClick={() => handleDelete(task.id)}>
-                {task.status === "completed" ? "Remove" : "Delete"}
-              </button>
+
+            <button onClick={() => handleDelete(task.id)}>
+              {task.status === "completed" ? "Remove" : "Delete"}
+            </button>
           </div>
         </div>
       ))}

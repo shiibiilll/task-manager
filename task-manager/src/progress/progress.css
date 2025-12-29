@@ -1,5 +1,3 @@
 .progress {
-  border-right: solid 4px rgb(0, 150, 200);
-  height: 100%;
-  width: 70vh;
+  flex: 1;
 }

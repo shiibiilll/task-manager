@@ -1,4 +1,5 @@
 import { Card } from "../components/card/Card";
+import './completed.css';
 
 export function Completed({tasks, deleteTask, updateTaskStatus}) {
   return (
@@ -6,11 +7,13 @@ export function Completed({tasks, deleteTask, updateTaskStatus}) {
       <div className="completed">
         <p className="title">Completed</p>
 
-        <Card 
-          tasks={tasks}
-          deleteTask={deleteTask}
-          updateTaskStatus={updateTaskStatus}
-        />
+        <div className="cards">
+          <Card 
+            tasks={tasks} 
+            updateTaskStatus={updateTaskStatus} 
+            deleteTask={deleteTask}
+          />
+        </div>
       </div>
     </div>
   );

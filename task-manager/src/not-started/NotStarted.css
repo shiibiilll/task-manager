@@ -1,4 +1,3 @@
 .not-started {
-  border-right: solid 4px rgb(0, 150, 200);
-  width: 70vh;
+  flex: 1;
 }

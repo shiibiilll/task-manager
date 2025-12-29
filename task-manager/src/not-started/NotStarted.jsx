@@ -7,11 +7,14 @@ export function NotStarted({tasks, deleteTask, updateTaskStatus}) {
       <div className="not-started">
         <p className="title">Not Started</p>
 
-          <Card 
-            tasks={tasks} 
-            updateTaskStatus={updateTaskStatus} 
-            deleteTask={deleteTask}
-          />
+          <div className="cards">
+            <Card 
+              tasks={tasks} 
+              updateTaskStatus={updateTaskStatus} 
+              deleteTask={deleteTask}
+            />
+          </div>
+          {/* <div className="border"></div> */}
       </div>
     </div>
   );

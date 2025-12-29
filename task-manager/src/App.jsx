@@ -1,13 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { MainComponent } from "./pages/MainComponent";
 import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    localStorage.setItem('tasks', JSON.stringify(tasks));
-  });
 
   const addTask = (task) => {
     setTasks([...tasks, task]);
